@@ -8,7 +8,11 @@ module "eks" {
   addons = {
     coredns                = { most_recent = true }
     kube-proxy             = { most_recent = true }
-    vpc-cni                = { most_recent = true }
+    vpc-cni                = {
+
+      addon_version = "v1.20.1-eksbuild.3"
+      before_compute = true
+    }
   }
 
   # Optional
